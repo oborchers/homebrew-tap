@@ -1,7 +1,6 @@
 class Ovh < Formula
   desc "Headless voice harness for local tools and coding agents"
   homepage "https://github.com/oborchers/open-voice-harness"
-  version "0.1.0"
   license "MIT"
 
   on_macos do
