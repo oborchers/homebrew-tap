@@ -34,8 +34,8 @@ class Ovh < Formula
     end
     begin
       sleep 2
-      assert_match '"session"', shell_output("curl --fail http://127.0.0.1:17878/v1/session")
-      assert_match "<!doctype html>", shell_output("curl --fail http://127.0.0.1:17878/")
+      assert_equal "ok #{version}", shell_output("curl --fail --silent http://127.0.0.1:17878/healthz").strip
+      assert_match "<!doctype html>", shell_output("curl --fail --silent http://127.0.0.1:17878/")
     ensure
       Process.kill("TERM", pid)
       Process.wait(pid)
