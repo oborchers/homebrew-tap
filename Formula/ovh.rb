@@ -5,21 +5,21 @@ class Ovh < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.1.0/ovh-darwin-arm64.tar.gz"
-      sha256 "12398858e2a568942b05ae8a032bf7a40fdc930c8974acf718d0842b02b957c4"
+      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.2.0/ovh-darwin-arm64.tar.gz"
+      sha256 "397aebf8b3a1cbdac3684244a587da5a135bb7be4fc3d47208658a7000ab7328"
     else
-      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.1.0/ovh-darwin-x64.tar.gz"
-      sha256 "021b8822e06c3e345e5f1905c3d1ee6dedf8376e872acf009ae0971c0f4c5119"
+      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.2.0/ovh-darwin-x64.tar.gz"
+      sha256 "4606383ca46c91053d2e2c8384d0ea9206594547e9a3314866bfadf11a210a6d"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.1.0/ovh-linux-arm64.tar.gz"
-      sha256 "f8ceab3ba38c99d8a681c81e0bc9d42fb13b8c7609c78f27070ed6c628e3b4d3"
+      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.2.0/ovh-linux-arm64.tar.gz"
+      sha256 "6c18741d928ed6b54728efab6a291b3d2f76288e337e4f6e4b607f1856f4d6cf"
     else
-      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.1.0/ovh-linux-x64.tar.gz"
-      sha256 "649f8699283e39b37755980f0ee6f7d13e1e3d2538a8709d85720b6de491b7bd"
+      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.2.0/ovh-linux-x64.tar.gz"
+      sha256 "7d2cc4ff9b4cc215f7a956a5b7053b638c20a5933df98d054bc840a0c4269f0e"
     end
   end
 
@@ -30,11 +30,11 @@ class Ovh < Formula
 
   test do
     pid = fork do
-      exec bin/"ovh", "--home", testpath/"config", "--port", "17878"
+      exec bin/"ovh", "--home", testpath/"config", "--port", "17878", "--no-open"
     end
     begin
-      sleep 2
-      assert_equal "ok #{version}", shell_output("curl --fail --silent http://127.0.0.1:17878/healthz").strip
+      health = shell_output("curl --fail --silent --retry 5 --retry-connrefused http://127.0.0.1:17878/healthz")
+      assert_equal "ok #{version}", health.strip
       assert_match "<!doctype html>", shell_output("curl --fail --silent http://127.0.0.1:17878/")
     ensure
       Process.kill("TERM", pid)
