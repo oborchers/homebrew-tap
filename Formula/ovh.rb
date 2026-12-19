@@ -5,21 +5,21 @@ class Ovh < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.9.0/ovh-darwin-arm64.tar.gz"
-      sha256 "1bf9fb129fdc491b8b8133065a593e254e53880bfc353d5915b6abff31712f32"
+      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.10.0/ovh-darwin-arm64.tar.gz"
+      sha256 "1848bd9cc5f7b6b8c178373137b8603df6de2f8794de360f701a3a29a34d526e"
     else
-      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.9.0/ovh-darwin-x64.tar.gz"
-      sha256 "10be06b61dbce681a1587abb67487068e228336ed514a2868d4632e745bd1746"
+      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.10.0/ovh-darwin-x64.tar.gz"
+      sha256 "9bf6ee0bbb4489438522e58de9f07bca39e9d334196792db8a145656cd36c492"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.9.0/ovh-linux-arm64.tar.gz"
-      sha256 "b97da40857bd2d68c3efa215c44d6c7d53027ea2d7e2264670298f2b14307bca"
+      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.10.0/ovh-linux-arm64.tar.gz"
+      sha256 "f36cf90861eba4757ad07d8b43a48c9a41a38c178a4bc124547a51750384b7b7"
     else
-      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.9.0/ovh-linux-x64.tar.gz"
-      sha256 "d16f42c6700670586bd58bafa05848a8da161c383f0204fb1ac009c8caf02db3"
+      url "https://github.com/oborchers/open-voice-harness/releases/download/v0.10.0/ovh-linux-x64.tar.gz"
+      sha256 "da37b29e4a3e7162b4a6f449b49a58ed971414a6414acaa78d573cf0d43297bc"
     end
   end
 
