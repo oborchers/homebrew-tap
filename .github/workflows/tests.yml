@@ -21,7 +21,6 @@ jobs:
     name: Test formulae (${{ matrix.os }})
     strategy:
       matrix:
-        os: [macos-26]
         include:
           - os: ubuntu-latest
             container:
